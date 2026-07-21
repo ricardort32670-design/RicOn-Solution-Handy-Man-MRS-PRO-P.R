@@ -31,11 +31,11 @@
             <form id="login-form" class="space-y-4 text-left">
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Usuario / Email</label>
-                    <input type="text" id="login-user" value="admin@ricon.com" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <input type="text" id="login-user" value="admin@ricon.com" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Contraseña</label>
-                    <input type="password" id="login-pass" value="1234" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <input type="password" id="login-pass" value="1234" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
                 </div>
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 rounded-xl transition shadow-lg shadow-blue-600/20">
                     Iniciar Sesión
@@ -57,7 +57,6 @@
                         RICON SERVICE CRM PRO
                         <span class="ml-2 text-[9px] bg-blue-500/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded font-mono font-bold">v3.0</span>
                     </h1>
-                    <p class="text-xs text-slate-500">Electricista & Handyman</p>
                 </div>
             </div>
             
@@ -66,7 +65,7 @@
                     <span class="text-[10px] text-slate-500">Sesión Administrativa</span>
                     <span class="text-xs font-semibold text-slate-300 font-mono" id="user-display">admin@ricon.com</span>
                 </div>
-                <button onclick="cerrarSesion()" class="text-xs bg-slate-800 hover:bg-rose-950/40 text-slate-400 hover:text-rose-400 border border-slate-700 hover:border-rose-900/30 px-3 py-1.5 rounded-lg transition">
+                <button onclick="cerrarSesion()" class="text-xs bg-slate-800 hover:bg-rose-950/40 text-slate-400 hover:text-rose-400 border border-slate-700 hover:border-rose-900/30 px-3 py-1.5 rounded-lg">
                     Salir 🚪
                 </button>
             </div>
@@ -80,23 +79,23 @@
                 <div class="space-y-4">
                     <nav class="space-y-1">
                         <p class="text-[10px] font-bold text-slate-500 px-3 uppercase tracking-wider mb-2">Módulos Principales</p>
-                        <button onclick="switchTab('tab-dashboard')" class="tab-btn active-tab w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm transition">
+                        <button onclick="switchTab('tab-dashboard')" class="tab-btn active-tab w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm font-semibold">
                             <span>📊</span> <span>Dashboard</span>
                         </button>
-                        <button onclick="switchTab('tab-ordenes')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm transition">
-                            <span>📋</span> <span>Órdenes de Servicio</span>
+                        <button onclick="switchTab('tab-ordenes')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm">
+                            <span>🛠️</span> <span>Órdenes / Trabajos</span>
                         </button>
-                        <button onclick="switchTab('tab-clientes')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm transition">
+                        <button onclick="switchTab('tab-clientes')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm">
                             <span>👥</span> <span>Base de Clientes</span>
                         </button>
-                        <button onclick="switchTab('tab-agenda')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm transition">
+                        <button onclick="switchTab('tab-agenda')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm">
                             <span>📅</span> <span>Agenda de Citas</span>
                         </button>
-                        <button onclick="switchTab('tab-alertas')" class="tab-btn w-full flex items-center justify-between text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm transition">
+                        <button onclick="switchTab('tab-alertas')" class="tab-btn w-full flex items-center justify-between text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm">
                             <div class="flex items-center space-x-3"><span>🚨</span> <span>Alertas</span></div>
                             <span id="alert-counter" class="text-[10px] bg-amber-600 text-white font-bold px-1.5 py-0.5 rounded-full">0</span>
                         </button>
-                        <button onclick="switchTab('tab-caja')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm transition">
+                        <button onclick="switchTab('tab-caja')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm">
                             <span>💰</span> <span>Caja Mensual</span>
                         </button>
                     </nav>
@@ -115,12 +114,12 @@
                         <div class="bg-blue-600 p-4 rounded-2xl shadow-lg border border-blue-500 relative overflow-hidden flex flex-col justify-between min-h-[110px]">
                             <span class="text-xs font-bold text-blue-100 uppercase">Servicios en Proceso</span>
                             <p class="text-3xl font-black font-mono mt-2" id="kpi-proceso">0</p>
-                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">🔧</span>
+                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">🛠️</span>
                         </div>
                         <div class="bg-emerald-600 p-4 rounded-2xl shadow-lg border border-emerald-500 relative overflow-hidden flex flex-col justify-between min-h-[110px]">
-                            <span class="text-xs font-bold text-emerald-100 uppercase">Órdenes Completadas</span>
+                            <span class="text-xs font-bold text-emerald-100 uppercase">Contratos Activos</span>
                             <p class="text-3xl font-black font-mono mt-2" id="kpi-completadas">0</p>
-                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">✅</span>
+                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">📄</span>
                         </div>
                         <div class="bg-purple-600 p-4 rounded-2xl shadow-lg border border-purple-500 relative overflow-hidden flex flex-col justify-between min-h-[110px]">
                             <span class="text-xs font-bold text-purple-100 uppercase">Recaudación Total</span>
@@ -135,44 +134,39 @@
                     </div>
                     <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
                         <h3 class="text-lg font-bold text-white mb-3">📊 Bienvenida al Sistema</h3>
-                        <p class="text-sm text-slate-400">Sistema de Gestión Integral para Servicios Técnicos de Electricidad y Mantenimiento General. Gestiona órdenes de servicio, clientes, citas y alertas automáticas de mantenimiento preventivo.</p>
+                        <p class="text-sm text-slate-400">Sistema de Gestión Integral para Servicios Eléctricos y Handy Man. Gestiona órdenes de trabajo, contratos de mantenimiento, clientes, citas y alertas automáticas.</p>
                     </div>
                 </div>
 
-                <!-- ORDENES -->
+                <!-- ORDENES / TRABAJOS -->
                 <div id="tab-ordenes" class="tab-content space-y-6">
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <div class="lg:col-span-1 bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
-                            <h2 class="text-lg font-black text-white mb-4">📋 Nueva Orden</h2>
+                            <h2 class="text-lg font-black text-white mb-4">🛠️ Nueva Orden / Servicio</h2>
                             <form id="form-orden" class="space-y-3">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre del Cliente</label>
-                                    <input type="text" id="order-client" placeholder="Ej: Juan Pérez" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <input type="text" id="order-client" placeholder="Ej: Juan Pérez" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-400 mb-1">Teléfono</label>
-                                    <input type="tel" id="order-phone" placeholder="Ej: 5512-3456" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <input type="tel" id="order-phone" placeholder="Ej: 5512-3456" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Dirección / Ubicación</label>
-                                    <input type="text" id="order-location" placeholder="Ej: Calle Principal #123" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Servicio / Trabajo</label>
+                                    <input type="text" id="order-service" placeholder="Ej: Instalación de tablero eléctrico" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Tipo de Servicio</label>
-                                    <select id="order-type" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
-                                        <option value="">-- Selecciona tipo --</option>
-                                        <option value="Reparación a Residencia">🏠 Reparación a Residencia</option>
-                                        <option value="Mantenimiento">🔧 Mantenimiento</option>
-                                        <option value="Cotización">📊 Cotización</option>
-                                    </select>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Ubicación / Código</label>
+                                    <input type="text" id="order-location" placeholder="Ej: Casa - Calle 123 / COD-001" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-400 mb-1">Costo Mano de Obra ($)</label>
-                                    <input type="number" id="order-price" step="0.01" placeholder="0.00" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <input type="number" id="order-price" step="0.01" placeholder="0.00" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Descripción Técnica</label>
-                                    <textarea id="order-diagnostic" rows="3" placeholder="Describe el problema y solución" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Descripción del Trabajo</label>
+                                    <textarea id="order-diagnostic" rows="3" placeholder="Describe el trabajo, materiales o contrato" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white"></textarea>
                                 </div>
                                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-lg transition">✅ Registrar Orden</button>
                             </form>
@@ -185,7 +179,7 @@
                                         <tr class="border-b-2 border-slate-700 bg-slate-900">
                                             <th class="p-2.5 text-left text-blue-400 font-bold">#ID</th>
                                             <th class="p-2.5 text-left text-slate-400">Cliente</th>
-                                            <th class="p-2.5 text-left text-slate-400">Tipo Servicio</th>
+                                            <th class="p-2.5 text-left text-slate-400">Servicio</th>
                                             <th class="p-2.5 text-left text-slate-400">Ubicación</th>
                                             <th class="p-2.5 text-left text-slate-400">Estado</th>
                                             <th class="p-2.5 text-center text-slate-400">Acciones</th>
@@ -208,7 +202,7 @@
                                     <tr class="border-b-2 border-slate-700 bg-slate-900">
                                         <th class="p-3 text-left text-slate-400">Cliente</th>
                                         <th class="p-3 text-left text-slate-400">Teléfono</th>
-                                        <th class="p-3 text-left text-slate-400">Tipo de Servicio</th>
+                                        <th class="p-3 text-left text-slate-400">Servicio / Trabajo</th>
                                         <th class="p-3 text-left text-slate-400">Fecha Servicio</th>
                                     </tr>
                                 </thead>
@@ -226,15 +220,15 @@
                             <form id="form-agenda" class="space-y-3">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre Cliente</label>
-                                    <input type="text" id="agenda-name" placeholder="Cliente" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <input type="text" id="agenda-name" placeholder="Cliente" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-400 mb-1">Fecha de Cita</label>
-                                    <input type="date" id="agenda-date" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <input type="date" id="agenda-date" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-400 mb-1">Motivo / Servicio</label>
-                                    <textarea id="agenda-reason" rows="4" placeholder="Describe el servicio" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+                                    <textarea id="agenda-reason" rows="4" placeholder="Describe el servicio" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white"></textarea>
                                 </div>
                                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-lg transition">💾 Guardar en Calendario</button>
                             </form>
@@ -249,8 +243,8 @@
                 <!-- ALERTAS -->
                 <div id="tab-alertas" class="tab-content space-y-6">
                     <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
-                        <h2 class="text-lg font-black text-white mb-2">🚨 Alertas de Mantenimiento Preventivo</h2>
-                        <p class="text-xs text-slate-400 mb-4">Clientes que requieren seguimiento de mantenimiento (30+ días desde último servicio)</p>
+                        <h2 class="text-lg font-black text-white mb-2">🚨 Alertas de Mantenimiento / Renovación de Contratos</h2>
+                        <p class="text-xs text-slate-400 mb-4">Servicios o contratos que requieren seguimiento (30+ días desde último servicio o próxima renovación)</p>
                         <div id="alertas-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                     </div>
                 </div>
@@ -286,7 +280,7 @@
                                     <tr class="border-b-2 border-slate-700 bg-slate-900">
                                         <th class="p-3 text-left text-slate-400">Orden Técnica</th>
                                         <th class="p-3 text-left text-slate-400">Cliente</th>
-                                        <th class="p-3 text-right text-slate-400">Monto</th>
+                                        <th class="p-3 text-left text-slate-400">Monto</th>
                                     </tr>
                                 </thead>
                                 <tbody id="table-caja-rows"></tbody>
@@ -302,11 +296,11 @@
     <script>
         // ============== BASE DE DATOS ==============
         let ordenes = JSON.parse(localStorage.getItem('crm_pro_orders')) || [
-            { id: "1035", client: "Juan Pérez", phone: "5512-3456", location: "Calle Principal #123", type: "Reparación a Residencia", price: 350, status: "En Proceso", date: "2026-07-01", diagnostic: "Instalación de interruptores y tomacorrientes en cocina" },
-            { id: "1036", client: "María G.", phone: "9876-5432", location: "Av. Central #456", type: "Mantenimiento", price: 540, status: "Completado", date: "2026-06-15", diagnostic: "Revisión y limpieza de tablero eléctrico" },
+            { id: "2001", client: "Juan Pérez", phone: "5512-3456", service: "Instalación tablero eléctrico", location: "Casa - Calle 123", price: 350, status: "En Proceso", date: "2026-07-01", diagnostic: "Sustitución de interruptores y revisión del sistema." },
+            { id: "2002", client: "María G.", phone: "9876-5432", service: "Mantenimiento preventivo contrato mensual", location: "Oficina - Av. Central 45", price: 540, status: "Completado", date: "2026-06-15", diagnostic: "Revisión general acuerdo mensual, cambio de fusibles." }
         ];
         let citas = JSON.parse(localStorage.getItem('crm_pro_citas')) || [
-            { id: 1, name: "Carlos Mendoza", date: "2026-07-25", reason: "Instalación de iluminación LED en sala" }
+            { id: 1, name: "Carlos Mendoza", date: "2026-07-25", reason: "Revisión cuadro eléctrico y contrato de mantenimiento" }
         ];
 
         // ============== LOGIN ==============
@@ -382,12 +376,12 @@
                 tbody.innerHTML += `<tr class="border-b border-slate-800 hover:bg-slate-900/40 transition">
                     <td class="p-2.5 font-mono text-blue-400 font-bold">#${o.id}</td>
                     <td class="p-2.5 font-bold text-white">${o.client}</td>
-                    <td class="p-2.5 text-slate-400">${o.type}</td>
-                    <td class="p-2.5 font-mono text-slate-300">${o.location}</td>
+                    <td class="p-2.5 text-slate-400">${o.service || ''}</td>
+                    <td class="p-2.5 font-mono text-slate-300 uppercase">${o.location || ''}</td>
                     <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusClass}">${o.status}</span></td>
                     <td class="p-2.5 text-center space-x-1 whitespace-nowrap">
                         <button onclick="cambiarEstado(${index})" class="bg-slate-800 hover:bg-slate-700 text-[10px] px-2 py-1 rounded-md text-slate-200 transition">🔄 Estado</button>
-                        <button onclick="eliminarOrden(${index})" class="bg-rose-950/30 hover:bg-rose-900 border border-rose-900/30 text-rose-400 text-[10px] px-1.5 py-1 rounded-md transition">✕ Borrar</button>
+                        <button onclick="eliminarOrden(${index})" class="bg-rose-950/30 hover:bg-rose-900 border border-rose-900/30 text-rose-400 text-[10px] px-1.5 py-1 rounded-md transition">🗑️ Eliminar</button>
                     </td>
                 </tr>`;
             });
@@ -400,8 +394,8 @@
                 id: Math.floor(1000 + Math.random() * 9000),
                 client: document.getElementById('order-client').value,
                 phone: document.getElementById('order-phone').value,
+                service: document.getElementById('order-service').value,
                 location: document.getElementById('order-location').value,
-                type: document.getElementById('order-type').value,
                 price: parseFloat(document.getElementById('order-price').value),
                 status: "En Proceso",
                 date: hoy.toISOString().split('T')[0],
@@ -432,7 +426,7 @@
                 tbody.innerHTML += `<tr class="border-b border-slate-800 hover:bg-slate-900/20 text-xs">
                     <td class="p-3 text-white font-bold">👤 ${o.client}</td>
                     <td class="p-3 text-slate-400 font-mono">${o.phone}</td>
-                    <td class="p-3 text-slate-300 font-medium">${o.type}</td>
+                    <td class="p-3 text-slate-300 font-medium">${o.service} (<span class="font-mono text-blue-400">${o.location}</span>)</td>
                     <td class="p-3 text-slate-500 font-mono">${o.date}</td>
                 </tr>`;
             });
@@ -488,15 +482,15 @@
                                 <span class="text-xs text-slate-500 font-mono">Último: ${o.date}</span>
                             </div>
                             <h4 class="text-sm font-bold text-white">${o.client}</h4>
-                            <p class="text-xs text-slate-400 mt-1">Servicio: ${o.type} | Ubicación: ${o.location} | Requiere seguimiento</p>
+                            <p class="text-xs text-slate-400 mt-1">Servicio: ${o.service} [${o.location}] requiere mantenimiento o seguimiento</p>
                         </div>
-                        <a href="https://wa.me/${o.phone}?text=Hola%20${encodeURIComponent(o.client)},%20te%20saludamos%20de%20RICON%20SERVICE.%20Tu%20${encodeURIComponent(o.type)}%20requiere%20mantenimiento." target="_blank" class="mt-3 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] px-3 py-2 rounded-lg text-center font-semibold transition">
+                        <a href="https://wa.me/${o.phone}?text=Hola%20${encodeURIComponent(o.client)},%20te%20saludamos%20de%20RICON%20AUTOMOTRIZ.%20Tu%20servicio%20${encodeURIComponent(o.service)}%20requiere%20seguimiento." class="text-sm text-amber-300 mt-3">
                             💬 Notificar por WhatsApp
                         </a>
                     </div>`;
                 }
             });
-            if(contador === 0) container.innerHTML = '<p class="text-xs text-slate-500">✅ Taller al día. Ningún cliente requiere mantenimiento preventivo.</p>';
+            if(contador === 0) container.innerHTML = '<p class="text-xs text-slate-500">✅ Todo al día. Ningún servicio requiere mantenimiento preventivo.</p>';
         }
 
         // ============== CAJA ==============
@@ -515,7 +509,7 @@
                 rowContainer.innerHTML += `<tr class="border-b border-slate-800 font-mono text-xs">
                     <td class="p-3 text-slate-400">OT-${o.id}</td>
                     <td class="p-3 text-white font-sans font-medium">${o.client}</td>
-                    <td class="p-3 text-emerald-400 font-bold text-right">+$${o.price.toLocaleString('es-AR', {minimumFractionDigits: 2})}</td>
+                    <td class="p-3 text-emerald-400 font-bold text-right">+$${(o.price||0).toLocaleString('es-AR', {minimumFractionDigits: 2})}</td>
                 </tr>`;
             });
         }
