@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RICON SERVICE CRM PRO v3.0 - Terminal de Control Técnico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        html { scroll-behavior: smooth; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active-tab { background-color: #1e293b; color: white; border-left: 4px solid #2563eb; }
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col custom-scrollbar">
+
+    <!-- PANTALLA DE LOGIN -->
+    <div id="login-screen" class="fixed inset-0 bg-slate-950 z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl max-w-sm w-full shadow-2xl space-y-6 text-center">
+            <div class="bg-blue-600 text-white font-black text-4xl w-16 h-16 flex items-center justify-center rounded-2xl mx-auto shadow-lg shadow-blue-500/20">R</div>
+            <div>
+                <h2 class="text-xl font-extrabold text-white">RICON SERVICE CRM PRO</h2>
+                <p class="text-xs text-slate-400 mt-1">Ingresa las credenciales corporativas</p>
+            </div>
+            <form id="login-form" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Usuario / Email</label>
+                    <input type="text" id="login-user" value="admin@ricon.com" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 font-mono">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Contraseña</label>
+                    <input type="password" id="login-pass" value="1234" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 rounded-xl transition shadow-lg shadow-blue-600/20">
+                    Iniciar Sesión
+                </button>
+            </form>
+            <p class="text-[10px] text-slate-500">Usuario: admin@ricon.com | Contraseña: 1234</p>
+        </div>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div id="main-dashboard" class="hidden flex flex-col flex-1 overflow-hidden">
+        
+        <!-- HEADER -->
+        <header class="bg-slate-950 border-b border-slate-800 px-6 py-3 flex justify-between items-center sticky top-0 z-40 shadow-lg no-print">
+            <div class="flex items-center space-x-4">
+                <div class="bg-blue-600 text-white font-black text-2xl w-10 h-10 flex items-center justify-center rounded-xl shadow-md border border-blue-400">R</div>
+                <div>
+                    <h1 class="text-base font-extrabold tracking-tight text-white flex items-center">
+                        RICON SERVICE CRM PRO
+                        <span class="ml-2 text-[9px] bg-blue-500/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded font-mono font-bold">v3.0</span>
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="hidden sm:flex flex-col text-right">
+                    <span class="text-[10px] text-slate-500">Sesión Administrativa</span>
+                    <span class="text-xs font-semibold text-slate-300 font-mono" id="user-display">admin@ricon.com</span>
+                </div>
+                <button onclick="cerrarSesion()" class="text-xs bg-slate-800 hover:bg-rose-950/40 text-slate-400 hover:text-rose-400 border border-slate-700 hover:border-rose-900/30 px-3 py-1.5 rounded-xl transition font-medium">
+                    Salir 🚪
+                </button>
+            </div>
+        </header>
+
+        <!-- CONTENIDO -->
+        <div class="flex flex-1 flex-col lg:flex-row overflow-hidden">
+            
+            <!-- MENU LATERAL -->
+            <aside class="w-full lg:w-64 bg-slate-950 p-4 border-r border-slate-800 flex flex-col justify-between space-y-4 no-print overflow-y-auto custom-scrollbar">
+                <div class="space-y-4">
+                    <nav class="space-y-1">
+                        <p class="text-[10px] font-bold text-slate-500 px-3 uppercase tracking-wider mb-2">Módulos Principales</p>
+                        <button onclick="switchTab('tab-dashboard')" class="tab-btn active-tab w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+                            <span>📊</span> <span>Dashboard</span>
+                        </button>
+                        <button onclick="switchTab('tab-ordenes')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+                            <span>📋</span> <span>Órdenes de Servicio</span>
+                        </button>
+                        <button onclick="switchTab('tab-clientes')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+                            <span>👥</span> <span>Base de Clientes</span>
+                        </button>
+                        <button onclick="switchTab('tab-agenda')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+                            <span>📅</span> <span>Agenda de Citas</span>
+                        </button>
+                        <button onclick="switchTab('tab-alertas')" class="tab-btn w-full flex items-center justify-between text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+                            <div class="flex items-center space-x-3"><span>🚨</span> <span>Alertas</span></div>
+                            <span id="alert-counter" class="text-[10px] bg-amber-600 text-white font-bold px-1.5 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button onclick="switchTab('tab-caja')" class="tab-btn w-full flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+                            <span>💰</span> <span>Caja Mensual</span>
+                        </button>
+                    </nav>
+                </div>
+                <div class="border-t border-slate-800 pt-3 text-xs text-slate-500 font-mono">
+                    ✅ Sistema Operativo | v3.0
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <main class="flex-1 overflow-y-auto p-4 lg:p-6 bg-slate-900 space-y-6 custom-scrollbar">
+
+                <!-- DASHBOARD -->
+                <div id="tab-dashboard" class="tab-content active space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
+                        <div class="bg-blue-600 p-4 rounded-2xl shadow-lg border border-blue-500 relative overflow-hidden flex flex-col justify-between min-h-[110px]">
+                            <span class="text-xs font-bold text-blue-100 uppercase">Servicios en Proceso</span>
+                            <p class="text-3xl font-black font-mono mt-2" id="kpi-proceso">0</p>
+                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">🔧</span>
+                        </div>
+                        <div class="bg-emerald-600 p-4 rounded-2xl shadow-lg border border-emerald-500 relative overflow-hidden flex flex-col justify-between min-h-[110px]">
+                            <span class="text-xs font-bold text-emerald-100 uppercase">Órdenes Completadas</span>
+                            <p class="text-3xl font-black font-mono mt-2" id="kpi-completadas">0</p>
+                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">✅</span>
+                        </div>
+                        <div class="bg-purple-600 p-4 rounded-2xl shadow-lg border border-purple-500 relative overflow-hidden flex flex-col justify-between min-h-[110px]">
+                            <span class="text-xs font-bold text-purple-100 uppercase">Recaudación Total</span>
+                            <p class="text-2xl font-black font-mono mt-2" id="kpi-caja">$0.00</p>
+                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">💵</span>
+                        </div>
+                        <div class="bg-amber-600 p-4 rounded-2xl shadow-lg border border-amber-500 relative overflow-hidden flex flex-col justify-between min-h-[110px]">
+                            <span class="text-xs font-bold text-amber-100 uppercase">Alertas Pendientes</span>
+                            <p class="text-3xl font-black font-mono mt-2" id="kpi-alertas">0</p>
+                            <span class="absolute right-4 bottom-2 text-4xl opacity-20">🚨</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
+                        <h3 class="text-lg font-bold text-white mb-3">📊 Bienvenida al Sistema</h3>
+                        <p class="text-sm text-slate-400">Sistema de Gestión Integral para Talleres Automotrices. Gestiona órdenes de servicio, clientes, citas y alertas automáticas de mantenimiento.</p>
+                    </div>
+                </div>
+
+                <!-- ORDENES -->
+                <div id="tab-ordenes" class="tab-content space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-1 bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
+                            <h2 class="text-lg font-black text-white mb-4">📋 Nueva Orden</h2>
+                            <form id="form-orden" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre del Cliente</label>
+                                    <input type="text" id="order-client" placeholder="Ej: Juan Pérez" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Teléfono</label>
+                                    <input type="tel" id="order-phone" placeholder="Ej: 5512-3456" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Vehículo</label>
+                                    <input type="text" id="order-vehicle" placeholder="Ej: Toyota Hilux" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Placa</label>
+                                    <input type="text" id="order-plate" placeholder="Ej: P-788XYZ" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Costo Mano de Obra ($)</label>
+                                    <input type="number" id="order-price" step="0.01" placeholder="0.00" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Diagnóstico Técnico</label>
+                                    <textarea id="order-diagnostic" rows="3" placeholder="Describe el problema y solución" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-lg transition">✅ Registrar Orden</button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2 bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg overflow-auto">
+                            <h2 class="text-lg font-black text-white mb-4">📡 Monitor en Tiempo Real</h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs border-collapse">
+                                    <thead>
+                                        <tr class="border-b-2 border-slate-700 bg-slate-900">
+                                            <th class="p-2.5 text-left text-blue-400 font-bold">#ID</th>
+                                            <th class="p-2.5 text-left text-slate-400">Cliente</th>
+                                            <th class="p-2.5 text-left text-slate-400">Vehículo</th>
+                                            <th class="p-2.5 text-left text-slate-400">Placa</th>
+                                            <th class="p-2.5 text-left text-slate-400">Estado</th>
+                                            <th class="p-2.5 text-center text-slate-400">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-orders-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLIENTES -->
+                <div id="tab-clientes" class="tab-content space-y-6">
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
+                        <h2 class="text-lg font-black text-white mb-4">👥 Base de Datos de Clientes</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs">
+                                <thead>
+                                    <tr class="border-b-2 border-slate-700 bg-slate-900">
+                                        <th class="p-3 text-left text-slate-400">Cliente</th>
+                                        <th class="p-3 text-left text-slate-400">Teléfono</th>
+                                        <th class="p-3 text-left text-slate-400">Vehículo</th>
+                                        <th class="p-3 text-left text-slate-400">Fecha Servicio</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-clients-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AGENDA -->
+                <div id="tab-agenda" class="tab-content space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-1 bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
+                            <h2 class="text-lg font-black text-white mb-4">📅 Agendar Nueva Cita</h2>
+                            <form id="form-agenda" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre Cliente</label>
+                                    <input type="text" id="agenda-name" placeholder="Cliente" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Fecha de Cita</label>
+                                    <input type="date" id="agenda-date" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Motivo / Servicio</label>
+                                    <textarea id="agenda-reason" rows="4" placeholder="Describe el servicio" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-lg transition">💾 Guardar en Calendario</button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2 bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
+                            <h2 class="text-lg font-black text-white mb-4">📋 Calendario de Citas</h2>
+                            <div id="agenda-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALERTAS -->
+                <div id="tab-alertas" class="tab-content space-y-6">
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
+                        <h2 class="text-lg font-black text-white mb-2">🚨 Alertas de Mantenimiento Preventivo</h2>
+                        <p class="text-xs text-slate-400 mb-4">Vehículos que requieren revisión de mantenimiento (30+ días desde último servicio)</p>
+                        <div id="alertas-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- CAJA -->
+                <div id="tab-caja" class="tab-content space-y-6">
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-lg">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-black text-white">💰 Cierre de Caja Mensual</h2>
+                            <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition no-print">🖨️ Imprimir Reporte</button>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-6">Auditoría contable e ingresos generales del mes</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <span class="text-xs text-slate-400">Subtotal Bruto</span>
+                                <p class="text-2xl font-black text-white font-mono mt-1" id="caja-subtotal">$0.00</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <span class="text-xs text-slate-400">Impuesto Retenido (18%)</span>
+                                <p class="text-2xl font-black text-amber-400 font-mono mt-1" id="caja-impuestos">$0.00</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <span class="text-xs text-slate-400">Balance Neto Total</span>
+                                <p class="text-2xl font-black text-emerald-400 font-mono mt-1" id="caja-total-final">$0.00</p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-sm font-bold text-white mb-3">Desglose Técnico de Transacciones del Mes</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs">
+                                <thead>
+                                    <tr class="border-b-2 border-slate-700 bg-slate-900">
+                                        <th class="p-3 text-left text-slate-400">Orden Técnica</th>
+                                        <th class="p-3 text-left text-slate-400">Cliente</th>
+                                        <th class="p-3 text-right text-slate-400">Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-caja-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ============== BASE DE DATOS ==============
+        let ordenes = JSON.parse(localStorage.getItem('crm_pro_orders')) || [
+            { id: "1035", client: "Juan Pérez", phone: "5512-3456", vehicle: "Toyota Hilux", plate: "P-788XYZ", price: 350, status: "En Proceso", date: "2026-07-01", diagnostic: "Frenos desgastados, cambio de aceite de motor y filtros." },
+            { id: "1036", client: "María G.", phone: "9876-5432", vehicle: "Nissan NP300", plate: "P-123DEF", price: 540, status: "Completado", date: "2026-06-15", diagnostic: "Fallo menor en la bomba inyectora de combustible diesel." }
+        ];
+        let citas = JSON.parse(localStorage.getItem('crm_pro_citas')) || [
+            { id: 1, name: "Carlos Mendoza", date: "2026-07-25", reason: "Alineación y balanceo computarizado de llantas" }
+        ];
+
+        // ============== LOGIN ==============
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-user').value;
+            const pass = document.getElementById('login-pass').value;
+            if(user === 'admin@ricon.com' && pass === '1234') {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-dashboard').classList.remove('hidden');
+                ejecutarMotorRenders();
+            } else {
+                alert('❌ Credenciales incorrectas');
+            }
+        });
+
+        function cerrarSesion() {
+            document.getElementById('main-dashboard').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        // ============== NAVIGATION ==============
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active-tab'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active-tab');
+        }
+
+        // ============== MAIN ENGINE ==============
+        function ejecutarMotorRenders() {
+            guardarDatos();
+            calcularKPIs();
+            renderizarOrdenes();
+            renderizarClientes();
+            renderizarAgenda();
+            renderizarAlertas();
+            renderizarCaja();
+        }
+
+        function guardarDatos() {
+            localStorage.setItem('crm_pro_orders', JSON.stringify(ordenes));
+            localStorage.setItem('crm_pro_citas', JSON.stringify(citas));
+        }
+
+        // ============== KPIs ==============
+        function calcularKPIs() {
+            let proc = ordenes.filter(o => o.status === "En Proceso").length;
+            let comp = ordenes.filter(o => o.status === "Completado").length;
+            let recaudado = ordenes.reduce((sum, o) => sum + parseFloat(o.price || 0), 0);
+            
+            let hoy = new Date();
+            let alertas = 0;
+            ordenes.forEach(o => {
+                let fechaO = new Date(o.date);
+                let dias = Math.floor((hoy - fechaO) / (1000 * 60 * 60 * 24));
+                if (dias >= 30) alertas++;
+            });
+            
+            document.getElementById('kpi-proceso').innerText = proc;
+            document.getElementById('kpi-completadas').innerText = comp;
+            document.getElementById('kpi-caja').innerText = '$' + recaudado.toLocaleString('es-AR', {minimumFractionDigits: 2});
+            document.getElementById('kpi-alertas').innerText = alertas;
+            document.getElementById('alert-counter').innerText = alertas;
+        }
+
+        // ============== ORDENES ==============
+        function renderizarOrdenes() {
+            const tbody = document.getElementById('table-orders-body');
+            tbody.innerHTML = '';
+            ordenes.forEach((o, index) => {
+                let statusClass = o.status === "Completado" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" : "bg-amber-500/10 text-amber-400 border border-amber-500/20";
+                tbody.innerHTML += `<tr class="border-b border-slate-800 hover:bg-slate-900/40 transition">
+                    <td class="p-2.5 font-mono text-blue-400 font-bold">#${o.id}</td>
+                    <td class="p-2.5 font-bold text-white">${o.client}</td>
+                    <td class="p-2.5 text-slate-400">${o.vehicle}</td>
+                    <td class="p-2.5 font-mono text-slate-300 uppercase">${o.plate}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusClass}">${o.status}</span></td>
+                    <td class="p-2.5 text-center space-x-1 whitespace-nowrap">
+                        <button onclick="cambiarEstado(${index})" class="bg-slate-800 hover:bg-slate-700 text-[10px] px-2 py-1 rounded-md text-slate-200 transition">🔄 Estado</button>
+                        <button onclick="eliminarOrden(${index})" class="bg-rose-950/30 hover:bg-rose-900 border border-rose-900/30 text-rose-400 text-[10px] px-1.5 py-1 rounded-md transition">🗑️</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        document.getElementById('form-orden').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const hoy = new Date();
+            ordenes.unshift({
+                id: Math.floor(1000 + Math.random() * 9000),
+                client: document.getElementById('order-client').value,
+                phone: document.getElementById('order-phone').value,
+                vehicle: document.getElementById('order-vehicle').value,
+                plate: document.getElementById('order-plate').value.toUpperCase(),
+                price: parseFloat(document.getElementById('order-price').value),
+                status: "En Proceso",
+                date: hoy.toISOString().split('T')[0],
+                diagnostic: document.getElementById('order-diagnostic').value
+            });
+            ejecutarMotorRenders();
+            this.reset();
+            alert('✅ Orden registrada exitosamente');
+        });
+
+        function cambiarEstado(index) {
+            ordenes[index].status = ordenes[index].status === "En Proceso" ? "Completado" : "En Proceso";
+            ejecutarMotorRenders();
+        }
+
+        function eliminarOrden(index) {
+            if(confirm("¿Deseas eliminar esta orden de servicio?")) {
+                ordenes.splice(index, 1);
+                ejecutarMotorRenders();
+            }
+        }
+
+        // ============== CLIENTES ==============
+        function renderizarClientes() {
+            const tbody = document.getElementById('table-clients-body');
+            tbody.innerHTML = '';
+            ordenes.forEach(o => {
+                tbody.innerHTML += `<tr class="border-b border-slate-800 hover:bg-slate-900/20 text-xs">
+                    <td class="p-3 text-white font-bold">👤 ${o.client}</td>
+                    <td class="p-3 text-slate-400 font-mono">${o.phone}</td>
+                    <td class="p-3 text-slate-300 font-medium">${o.vehicle} (<span class="font-mono text-blue-400">${o.plate}</span>)</td>
+                    <td class="p-3 text-slate-500 font-mono">${o.date}</td>
+                </tr>`;
+            });
+        }
+
+        // ============== AGENDA ==============
+        document.getElementById('form-agenda').addEventListener('submit', function(e) {
+            e.preventDefault();
+            citas.push({
+                id: Date.now(),
+                name: document.getElementById('agenda-name').value,
+                date: document.getElementById('agenda-date').value,
+                reason: document.getElementById('agenda-reason').value
+            });
+            ejecutarMotorRenders();
+            this.reset();
+            alert('✅ Cita guardada en calendario');
+        });
+
+        function renderizarAgenda() {
+            const container = document.getElementById('agenda-list');
+            container.innerHTML = '';
+            if(citas.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500">Sin citas agendadas</p>';
+                return;
+            }
+            citas.sort((a,b) => new Date(a.date) - new Date(b.date)).forEach((c, idx) => {
+                container.innerHTML += `<div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                    <div>
+                        <span class="bg-blue-500/10 text-blue-400 font-mono border border-blue-500/20 px-2 py-0.5 rounded mr-2">${c.date}</span>
+                        <strong class="text-white">${c.name}</strong> — <span class="text-slate-400">${c.reason}</span>
+                    </div>
+                    <button onclick="citas.splice(${idx},1); ejecutarMotorRenders();" class="text-rose-400 hover:text-rose-500 font-bold px-2">✕</button>
+                </div>`;
+            });
+        }
+
+        // ============== ALERTAS ==============
+        function renderizarAlertas() {
+            const container = document.getElementById('alertas-cards-container');
+            container.innerHTML = '';
+            let hoy = new Date();
+            let contador = 0;
+            ordenes.forEach(o => {
+                let fechaO = new Date(o.date);
+                let dias = Math.floor((hoy - fechaO) / (1000 * 60 * 60 * 24));
+                if (dias >= 30) {
+                    contador++;
+                    container.innerHTML += `<div class="bg-slate-900 p-4 rounded-xl border border-amber-900/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded">Alerta: +30 Días</span>
+                                <span class="text-xs text-slate-500 font-mono">Último: ${o.date}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white">${o.client}</h4>
+                            <p class="text-xs text-slate-400 mt-1">Vehículo: ${o.vehicle} [${o.plate}] requiere mantenimiento preventivo</p>
+                        </div>
+                        <a href="https://wa.me/${o.phone}?text=Hola%20${encodeURIComponent(o.client)},%20te%20saludamos%20de%20RICON%20AUTOMOTRIZ.%20Tu%20${encodeURIComponent(o.vehicle)}%20ya%20cumplió%20un%20mes%20desde%20su%20último%20servicio.%20¿Deseas%20agendar%20mantenimiento%20preventivo?" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center text-xs py-1.5 rounded-lg mt-3 block transition">
+                            💬 Notificar por WhatsApp
+                        </a>
+                    </div>`;
+                }
+            });
+            if(contador === 0) container.innerHTML = '<p class="text-xs text-slate-500">✅ Taller al día. Ningún vehículo requiere mantenimiento preventivo.</p>';
+        }
+
+        // ============== CAJA ==============
+        function renderizarCaja() {
+            let bruto = ordenes.reduce((sum, o) => sum + parseFloat(o.price || 0), 0);
+            let impuestos = bruto * 0.18;
+            let neto = bruto - impuestos;
+            
+            document.getElementById('caja-subtotal').innerText = '$' + bruto.toLocaleString('es-AR', {minimumFractionDigits: 2});
+            document.getElementById('caja-impuestos').innerText = '$' + impuestos.toLocaleString('es-AR', {minimumFractionDigits: 2});
+            document.getElementById('caja-total-final').innerText = '$' + neto.toLocaleString('es-AR', {minimumFractionDigits: 2});
+            
+            const rowContainer = document.getElementById('table-caja-rows');
+            rowContainer.innerHTML = '';
+            ordenes.forEach(o => {
+                rowContainer.innerHTML += `<tr class="border-b border-slate-800 font-mono text-xs">
+                    <td class="p-3 text-slate-400">OT-${o.id}</td>
+                    <td class="p-3 text-white font-sans font-medium">${o.client}</td>
+                    <td class="p-3 text-emerald-400 font-bold text-right">+$${o.price.toLocaleString('es-AR', {minimumFractionDigits: 2})}</td>
+                </tr>`;
+            });
+        }
+
+        // Inicializar al cargar
+        window.addEventListener('load', function() {
+            // El login se muestra por defecto
+        });
+    </script>
+
+</body>
+</html>
